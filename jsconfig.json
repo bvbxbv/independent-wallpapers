@@ -1,0 +1,16 @@
+{
+	"compilerOptions": {
+		"checkJs": true,
+		"module": "esnext",
+		"target": "es2020",
+		"allowSyntheticDefaultImports": true,
+		"baseUrl": ".",
+		"paths": {
+			"#app/*": ["src/*"],
+			"#configs/*": ["src/configs/*"]
+		},
+		"moduleResolution": "node"
+	},
+	"include": ["src"],
+	"exclude": ["node_modules"]
+}

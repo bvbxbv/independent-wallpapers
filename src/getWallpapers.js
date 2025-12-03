@@ -1,5 +1,5 @@
 import { endPoints } from './configs/endPoints.js';
-import { getFilters } from './queryLoader.js';
+import { getFilters } from './getFilters.js';
 
 /**
  * @async

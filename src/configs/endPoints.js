@@ -1,14 +1,23 @@
-import { appConfigs } from '#configs/app.js';
+import { logger } from '#app/logger.js';
+import { appConfigs } from '#configs/appConfigs.js';
 
 const toQueryString = (queryObj) => {
-	if (!queryObj || Object.keys(queryObj).length === 0) return '';
-	return new URLSearchParams(queryObj).toString();
+	if (!queryObj || Object.keys(queryObj).length === 0) {
+		logger.log('No query parameters provided.');
+		return '';
+	}
+
+	const qs = new URLSearchParams(queryObj).toString();
+	logger.log('Generated Query String:', qs);
+	return qs;
 };
 
 function https(path, query = {}) {
 	query.apiKey = appConfigs.apiKey;
 	const qs = toQueryString(query);
-	return `https://wallhaven.cc/api/v1/${path}${qs ? '?' + qs : ''}`;
+	const url = `https://wallhaven.cc/api/v1/${path}${qs ? '?' + qs : ''}`;
+	logger.log('Generated URL:', url);
+	return url;
 }
 
 const extension = (url) => url.split('.').pop();
@@ -33,7 +42,7 @@ export const endPoints = {
 
 		/**
 		 * @type function
-		 * @param {response} response - json wallhaven api response.
+		 * @param {object} response - json wallhaven api response.
 		 * @returns {object} - transformed object
 		 * @description transform api json response to object (i don't know why i did that, i am sorry)
 		 */

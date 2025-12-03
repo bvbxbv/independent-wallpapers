@@ -6,7 +6,8 @@ import { getWallpapers } from '#app/getWallpapers.js';
 import { endPoints } from '#app/configs/endPoints.js';
 import { pipeline } from 'stream';
 import { promisify } from 'util';
-import { appConfigs } from '#app/configs/app.js';
+import { appConfigs } from '#app/configs/appConfigs.js';
+import { logger } from '#app/logger.js';
 
 const streamPipeline = promisify(pipeline);
 
@@ -22,24 +23,42 @@ const randomFilename = (ext) => {
 async function download(uri, filename) {
 	const res = await fetch(uri);
 	if (!res.ok) {
+		logger.error('Failed to download file', { status: res.status, uri });
 		throw new Error(`Error: ${res.status}`);
 	}
 
 	await streamPipeline(res.body, fs.createWriteStream(filename));
-	console.log('done');
+	logger.log('File downloaded', { filename });
 }
 
 const main = async () => {
+	logger.log('Starting app...');
+
 	const wallpapers = await getWallpapers();
+	logger.log('Wallpapers fetched', { count: wallpapers.data.length });
+	logger.log('Response:');
+	console.dir(wallpapers, { depth: null, colors: true });
+
 	if (wallpapers.data.length === 0) {
-		console.log('Nothing found with your query');
+		logger.error('Nothing found with your query');
 		return;
 	}
 
 	const random = endPoints.search.toObject(pickRandom(wallpapers.data));
+	logger.log('Random wallpaper selected', { wallpaper: random });
+
 	const filename = appConfigs.saveDir + '/' + randomFilename(random.ext);
+	logger.log('Generated filename', { filename });
+
+	logger.log('Downloading wallpaper...', { filename, url: random.image });
 	await download(random.image, filename);
+	logger.log('Wallpaper downloaded', { filename });
+
+	logger.log('Setting wallpaper...', { filename });
 	await setWallpaper(filename);
+	logger.log('Wallpaper set successfully', { filename });
+
+	logger.log('App finished');
 };
 
 main();
