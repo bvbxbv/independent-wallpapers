@@ -1,9 +1,9 @@
+# don't use tabs please, only spaces
+#
 # if you want to know about all filters check this:
 # https://wallhaven.cc/help/api#search
 queries:
     - +forest # we want search wallpapers with tag 'forest'
-    # - +forest
-    - +dark
     # - -forest # we dont want to search wallpapers with tag 'forest'
 
 minResolution:
@@ -12,3 +12,12 @@ minResolution:
 colors:
     - 'ffffff' # we want wallpapers with white color (#000000)
     - '-000000' # we dont want wallpapers with black color ("#ffffff")
+
+# on wallhaven only three types of categories: general, anime, people
+# 100 - only general
+# 101 - general and people
+# 010 - only anime
+# I hope you understand that and won't write something like
+# 020, 228, and so on.
+categories:
+    - 111
