@@ -1,16 +1,12 @@
-import fs from 'fs/promises';
 import { endPoints } from './configs/endPoints.js';
-
-async function getQueries() {
-	const fileContent = await fs.readFile('./queries.json', 'utf-8');
-	return JSON.parse(fileContent);
-}
+import { getFilters } from './queryLoader.js';
 
 export async function getWallpapers() {
-	const queries = (await getQueries()).queries;
+	const filters = await getFilters();
 	const res = await fetch(
 		endPoints.search.url({
-			q: queries.join(' '),
+			q: filters.queries.join(' '),
+			atleast: filters.minResolution,
 		}),
 	);
 	const result = await res.json();
