@@ -4,6 +4,10 @@
 	"description": "",
 	"main": "main.js",
 	"type": "module",
+	"imports": {
+		"#app/*": "./src/*",
+		"#configs/*": "./src/configs/*"
+	},
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1"
 	},
@@ -12,7 +16,9 @@
 	"license": "ISC",
 	"packageManager": "pnpm@10.24.0",
 	"dependencies": {
-		"node-fetch": "^3.3.2"
+		"dotenv": "^17.2.3",
+		"node-fetch": "^3.3.2",
+		"wallpaper": "^7.2.1"
 	},
 	"devDependencies": {
 		"eslint": "^9.39.1",
