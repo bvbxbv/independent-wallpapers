@@ -1,11 +1,13 @@
+import yaml from 'js-yaml';
 import fs from 'fs/promises';
 
 export async function getFilters() {
-	const fileContent = await fs.readFile('./queries.json', 'utf-8');
-	const filters = JSON.parse(fileContent);
+	const fileContent = await fs.readFile('./queries.yaml', 'utf-8');
+	const filters = yaml.load(fileContent);
 
 	return {
 		queries: filters.queries,
 		minResolution: filters.minResolution,
+		colors: filters.colors,
 	};
 }

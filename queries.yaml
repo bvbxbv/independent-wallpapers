@@ -1,0 +1,14 @@
+# if you want to know about all filters check this:
+# https://wallhaven.cc/help/api#search
+queries:
+    - +forest # we want search wallpapers with tag 'forest'
+    # - +forest
+    - +dark
+    # - -forest # we dont want to search wallpapers with tag 'forest'
+
+minResolution:
+    - 3840x2160 # FullHD 4K
+
+colors:
+    - 'ffffff' # we want wallpapers with white color (#000000)
+    - '-000000' # we dont want wallpapers with black color ("#ffffff")
