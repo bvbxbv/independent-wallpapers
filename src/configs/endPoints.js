@@ -1,7 +1,5 @@
 import { appConfigs } from '#configs/app.js';
 
-const isQueryEmpty = (q) => Object.keys(q).length === 0;
-
 const toQueryString = (queryObj) => {
 	if (!queryObj || Object.keys(queryObj).length === 0) return '';
 	return new URLSearchParams(queryObj).toString();
@@ -13,17 +11,49 @@ function https(path, query = {}) {
 	return `https://wallhaven.cc/api/v1/${path}${qs ? '?' + qs : ''}`;
 }
 
-function getExtension(url) {
-	const extension = url.split('.').pop();
-	return extension;
-}
+const extension = (url) => url.split('.').pop();
 
+/**
+ * @type object<object>
+ * @description API Endpoints
+ */
 export const endPoints = {
+	/**
+	 * @type object
+	 * @description search endpoint.
+	 */
 	search: {
+		/**
+		 * @type function
+		 * @param {object} query - Query parameters for the search.
+		 * @returns {string} - Complete search URL.
+		 * @description Generate search URL with query parameters.
+		 */
 		url: (query = {}) => https('search', query),
+
+		/**
+		 * @type function
+		 * @param {response} response - json wallhaven api response.
+		 * @returns {object} - transformed object
+		 * @description transform api json response to object (i don't know why i did that, i am sorry)
+		 */
 		toObject: (response) => ({
+			/**
+			 * @type string
+			 * @description wallpaper id
+			 */
 			id: response.id,
-			ext: getExtension(response.path),
+
+			/**
+			 * @type string
+			 * @description wallpaper file extension
+			 */
+			ext: extension(response.path),
+
+			/**
+			 * @type string
+			 * @description wallpaper image url
+			 */
 			image: response.path,
 		}),
 	},
