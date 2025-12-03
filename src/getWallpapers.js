@@ -9,6 +9,7 @@ export async function getWallpapers() {
 			atleast: filters.minResolution,
 			colors: filters.colors.join(','),
 			categories: filters.categories,
+			sorting: 'random',
 			purity: filters.purity,
 		}),
 	);
