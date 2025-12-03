@@ -3,12 +3,14 @@
 # if you want to know about all filters check this:
 # https://wallhaven.cc/help/api#search
 queries:
-    - +forest # we want search wallpapers with tag 'forest'
+    - forest # we want search wallpapers with tag 'forest'
     # - -forest # we dont want to search wallpapers with tag 'forest'
 
+# minimal resolution of image.
 minResolution:
     - 3840x2160 # FullHD 4K
 
+# colors what we want or what we don't want
 colors:
     - 'ffffff' # we want wallpapers with white color (#000000)
     - '-000000' # we dont want wallpapers with black color ("#ffffff")
@@ -17,7 +19,17 @@ colors:
 # 100 - only general
 # 101 - general and people
 # 010 - only anime
+#
 # I hope you understand that and won't write something like
 # 020, 228, and so on.
 categories:
     - 111
+
+# Purity levels: choose wisely
+# 100 - All clean, mom-approved
+# 010 - Mildly naughty, you have been warned
+# 001 - Hardcore adult content, strictly 18+
+#
+# nsfw may doesnt work, because of too fresh api key
+purity:
+    - 101

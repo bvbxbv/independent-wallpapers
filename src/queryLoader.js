@@ -10,5 +10,6 @@ export async function getFilters() {
 		minResolution: filters.minResolution,
 		colors: filters.colors,
 		categories: filters.categories,
+		purity: filters.purity,
 	};
 }
