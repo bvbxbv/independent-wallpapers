@@ -3,15 +3,14 @@ import { appConfigs } from '#configs/app.js';
 const isQueryEmpty = (q) => Object.keys(q).length === 0;
 
 const toQueryString = (queryObj) => {
-	if (isQueryEmpty(queryObj)) {
-		return '';
-	}
-
-	return '?' + new URLSearchParams(queryObj).toString();
+	if (!queryObj || Object.keys(queryObj).length === 0) return '';
+	return new URLSearchParams(queryObj).toString();
 };
 
-function https(url) {
-	return `https://wallhaven.cc/api/v1/${url}?apiKey=${appConfigs.apiKey}`;
+function https(path, query = {}) {
+	query.apiKey = appConfigs.apiKey;
+	const qs = toQueryString(query);
+	return `https://wallhaven.cc/api/v1/${path}${qs ? '?' + qs : ''}`;
 }
 
 function getExtension(url) {
@@ -21,15 +20,11 @@ function getExtension(url) {
 
 export const endPoints = {
 	search: {
-		url: (query = {}) => {
-			return https(`search${toQueryString(query)}`);
-		},
-		toObject: (response) => {
-			return {
-				id: response.id,
-				ext: getExtension(response.path),
-				image: response.path,
-			};
-		},
+		url: (query = {}) => https('search', query),
+		toObject: (response) => ({
+			id: response.id,
+			ext: getExtension(response.path),
+			image: response.path,
+		}),
 	},
 };

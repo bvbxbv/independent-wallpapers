@@ -31,6 +31,11 @@ async function download(uri, filename) {
 
 const main = async () => {
 	const wallpapers = await getWallpapers();
+	if (wallpapers.data.length === 0) {
+		console.log('Nothing found with your query');
+		return;
+	}
+
 	const random = endPoints.search.toObject(pickRandom(wallpapers.data));
 	const filename = appConfigs.saveDir + '/' + randomFilename(random.ext);
 	await download(random.image, filename);
