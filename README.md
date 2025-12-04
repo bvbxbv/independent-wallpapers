@@ -1,5 +1,10 @@
 # Independent wallpapers
 
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2020-yellow?style=for-the-badge)
+![Node.js](https://img.shields.io/badge/node-24.11.1-green?style=for-the-badge)
+![pnpm](https://img.shields.io/badge/pnpm-vlatest-blue?style=for-the-badge)
+![License](https://img.shields.io/badge/license-MIT-lightgrey?style=for-the-badge)
+
 Tool for automatically fetching wallpapers from [wallhaven.cc](https://wallhaven.cc) and setting them as your desktop background.
 
 ## Installation
@@ -17,7 +22,9 @@ cd independent-wallpapers
 pnpm install # or npm i
 ```
 
-3. Create file .env in project directory with:
+3. Create file `.env` in project directory with:
+
+> `SAVE_DIRECTORY` path may be relative or absolute.
 
 ```env
 API_KEY=<YOUR API KEY>
@@ -25,7 +32,7 @@ SAVE_DIRECTORY=./wallpapers/
 DEBUG_MODE=false
 ```
 
-> make sure the SAVE_DIRECTORY folder exists.
+> **NOTE:** Make sure the `SAVE_DIRECTORY` folder exists.
 
 ## Features
 
@@ -42,8 +49,6 @@ node main.js
 ```
 
 ### Automatic (with cron)
-
-> If you use compiled binary just call the binary directly
 
 1. Creating and preparing script
 
