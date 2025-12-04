@@ -86,6 +86,18 @@ Example: run every 30 minutes (but with logs)
 */30 * * * * /path/to/directory/indie-wallpapers.sh >> /path/to/logs/log.txt 2>&1
 ```
 
+### Don't like cron? Me too
+
+If you don’t want to deal with cron at all (and i totally understand you)
+
+```bash
+#!/bin/bash
+while true; do
+    ./indie-wallpapers.sh
+    sleep 60
+done
+```
+
 ## Compatibility
 
 I think it's cross platform. You can test it
